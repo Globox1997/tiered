@@ -196,7 +196,7 @@ public class ReforgeScreenHandler extends AbstractContainerMenu {
 
     @Nullable
     public static Repairable getRepairable(ItemStack stack) {
-        if (stack.is(ItemTags.SWORDS) || stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.AXES) || stack.is(ItemTags.SHOVELS) || stack.is(ItemTags.HOES) || stack.is(ItemTags.HEAD_ARMOR)
+        if (stack.is(ItemTags.SWORDS) || stack.is(ItemTags.SPEARS) || stack.is(ItemTags.MACE_ENCHANTABLE) || stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.AXES) || stack.is(ItemTags.SHOVELS) || stack.is(ItemTags.HOES) || stack.is(ItemTags.HEAD_ARMOR)
                 || stack.is(ItemTags.CHEST_ARMOR) || stack.is(ItemTags.LEG_ARMOR) || stack.is(ItemTags.FOOT_ARMOR)) {
             return stack.get(DataComponents.REPAIRABLE);
         }

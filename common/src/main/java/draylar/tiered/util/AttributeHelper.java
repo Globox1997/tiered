@@ -1,10 +1,12 @@
 package draylar.tiered.util;
 
 import draylar.tiered.api.CustomEntityAttributes;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import net.minecraft.resources.Identifier;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
@@ -49,25 +51,12 @@ public class AttributeHelper {
     }
 
     public static float getExtraRangeDamage(Player playerEntity, ItemStack weaponStack, float oldDamage) {
-        Map<Identifier, AttributeModifier> modifiers = new LinkedHashMap<>();
-        AttributeInstance instance = playerEntity.getAttribute(CustomEntityAttributes.RANGE_ATTACK_DAMAGE);
-        if (instance != null) {
-            for (AttributeModifier modifier : instance.getModifiers()) {
-                modifiers.put(modifier.id(), modifier);
-            }
-        }
-        if (!weaponStack.isEmpty() && !ItemStack.matches(weaponStack, playerEntity.getMainHandItem()) && !ItemStack.matches(weaponStack, playerEntity.getOffhandItem())) {
-            weaponStack.forEachModifier(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
-                if (attribute.is(CustomEntityAttributes.RANGE_ATTACK_DAMAGE)) {
-                    modifiers.putIfAbsent(modifier.id(), modifier);
-                }
-            });
-        }
+        Collection<AttributeModifier> modifiers = getModifiers(playerEntity, weaponStack, CustomEntityAttributes.RANGE_ATTACK_DAMAGE);
         if (modifiers.isEmpty()) {
             return oldDamage;
         }
         float rangeDamage = oldDamage;
-        for (AttributeModifier modifier : modifiers.values()) {
+        for (AttributeModifier modifier : modifiers) {
             float amount = (float) modifier.amount();
 
             if (modifier.operation() == AttributeModifier.Operation.ADD_VALUE) {
@@ -80,21 +69,40 @@ public class AttributeHelper {
     }
 
     public static float getExtraCritDamage(Player playerEntity, float oldDamage) {
-        AttributeInstance instance = playerEntity.getAttribute(CustomEntityAttributes.CRIT_CHANCE);
-        if (instance != null) {
-            float customChance = 0.0f;
-            for (AttributeModifier modifier : instance.getModifiers()) {
-                customChance += (float) modifier.amount();
+        return getExtraCritDamage(playerEntity, ItemStack.EMPTY, oldDamage);
+    }
+
+    public static float getExtraCritDamage(Player playerEntity, ItemStack weaponStack, float oldDamage) {
+        Collection<AttributeModifier> modifiers = getModifiers(playerEntity, weaponStack, CustomEntityAttributes.CRIT_CHANCE);
+        if (modifiers.isEmpty()) {
+            return oldDamage;
+        }
+        float customChance = 0.0f;
+        for (AttributeModifier modifier : modifiers) {
+            customChance += (float) modifier.amount();
+        }
+        if (playerEntity.level().getRandom().nextFloat() > (1.0f - Math.abs(customChance))) {
+            float extraCrit = oldDamage;
+            if (customChance < 0.0f) {
+                extraCrit = extraCrit / 2.0f;
             }
-            if (playerEntity.level().getRandom().nextFloat() > (1.0f - Math.abs(customChance))) {
-                float extraCrit = oldDamage;
-                if (customChance < 0.0f) {
-                    extraCrit = extraCrit / 2.0f;
-                }
-                return oldDamage + Math.min(customChance > 0.0f ? extraCrit : -extraCrit, Integer.MAX_VALUE);
-            }
+            return oldDamage + Math.min(customChance > 0.0f ? extraCrit : -extraCrit, Integer.MAX_VALUE);
         }
         return oldDamage;
+    }
+
+    private static Collection<AttributeModifier> getModifiers(Player playerEntity, ItemStack weaponStack, Holder<Attribute> attribute) {
+        if (weaponStack.isEmpty() || ItemStack.matches(weaponStack, playerEntity.getMainHandItem()) || ItemStack.matches(weaponStack, playerEntity.getOffhandItem())) {
+            AttributeInstance instance = playerEntity.getAttribute(attribute);
+            return instance != null ? instance.getModifiers() : List.of();
+        }
+        List<AttributeModifier> modifiers = new ArrayList<>();
+        weaponStack.forEachModifier(EquipmentSlot.MAINHAND, (holder, modifier) -> {
+            if (holder.is(attribute)) {
+                modifiers.add(modifier);
+            }
+        });
+        return modifiers;
     }
 
 }

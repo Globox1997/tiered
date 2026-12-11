@@ -1,0 +1,47 @@
+{
+    "id": "tiered:uncommon_throwing_4",
+    "verifiers": [
+        {
+            "tag": "minecraft:enchantable/trident"
+        }
+    ],
+    "weight": 35,
+    "style": {
+        "color": "dark_green"
+    },
+    "attributes": [
+        {
+            "type": "tiered:generic.range_attack_damage",
+            "modifier": {
+                "name": "tiered:uncommon_throwing_4",
+                "operation": "ADD_MULTIPLIED_TOTAL",
+                "amount": -0.15
+            },
+            "optional_equipment_slots": [
+                "MAINHAND"
+            ]
+        },
+        {
+            "type": "tiered:generic.durable",
+            "modifier": {
+                "name": "tiered:uncommon_throwing_4",
+                "operation": "ADD_MULTIPLIED_TOTAL",
+                "amount": -0.15
+            },
+            "optional_equipment_slots": [
+                "MAINHAND"
+            ]
+        },
+        {
+            "type": "minecraft:attack_damage",
+            "modifier": {
+                "name": "tiered:uncommon_throwing_4",
+                "operation": "ADD_MULTIPLIED_TOTAL",
+                "amount": -0.15
+            },
+            "optional_equipment_slots": [
+                "MAINHAND"
+            ]
+        }
+    ]
+}

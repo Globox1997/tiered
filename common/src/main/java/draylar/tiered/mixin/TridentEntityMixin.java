@@ -21,7 +21,8 @@ public abstract class TridentEntityMixin extends AbstractArrow {
     @ModifyVariable(method = "onHitEntity", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;modifyDamage(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)F"), ordinal = 0)
     private float onEntityHitMixin(float original) {
         if (this.getOwner() instanceof ServerPlayer serverPlayerEntity) {
-            return AttributeHelper.getExtraRangeDamage(serverPlayerEntity, this.getWeaponItem(), original);
+            float damage = AttributeHelper.getExtraRangeDamage(serverPlayerEntity, this.getWeaponItem(), original);
+            return AttributeHelper.getExtraCritDamage(serverPlayerEntity, this.getWeaponItem(), damage);
         }
         return original;
     }

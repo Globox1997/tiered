@@ -3,6 +3,12 @@
     "verifiers": [
         {
             "tag": "minecraft:swords"
+        },
+        {
+            "tag": "minecraft:spears"
+        },
+        {
+            "tag": "minecraft:enchantable/mace"
         }
     ],
     "weight": 0,

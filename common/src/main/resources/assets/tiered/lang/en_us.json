@@ -24,6 +24,11 @@
   "tiered:common_ranged_3.label": "Common",
   "tiered:common_ranged_4.label": "Common",
 
+  "tiered:common_throwing_1.label": "Common",
+  "tiered:common_throwing_2.label": "Common",
+  "tiered:common_throwing_3.label": "Common",
+  "tiered:common_throwing_4.label": "Common",
+
   "tiered:common_fishing_1.label": "Common",
   "tiered:common_fishing_2.label": "Common",
   "tiered:common_fishing_3.label": "Common",
@@ -58,6 +63,11 @@
   "tiered:uncommon_ranged_2.label": "Uncommon",
   "tiered:uncommon_ranged_3.label": "Uncommon",
   "tiered:uncommon_ranged_4.label": "Uncommon",
+
+  "tiered:uncommon_throwing_1.label": "Uncommon",
+  "tiered:uncommon_throwing_2.label": "Uncommon",
+  "tiered:uncommon_throwing_3.label": "Uncommon",
+  "tiered:uncommon_throwing_4.label": "Uncommon",
 
   "tiered:uncommon_fishing_1.label": "Uncommon",
   "tiered:uncommon_fishing_2.label": "Uncommon",
@@ -94,6 +104,11 @@
   "tiered:rare_ranged_3.label": "Rare",
   "tiered:rare_ranged_4.label": "Rare",
 
+  "tiered:rare_throwing_1.label": "Rare",
+  "tiered:rare_throwing_2.label": "Rare",
+  "tiered:rare_throwing_3.label": "Rare",
+  "tiered:rare_throwing_4.label": "Rare",
+
   "tiered:rare_fishing_1.label": "Rare",
   "tiered:rare_fishing_2.label": "Rare",
   "tiered:rare_fishing_3.label": "Rare",
@@ -128,6 +143,11 @@
   "tiered:epic_ranged_2.label": "Epic",
   "tiered:epic_ranged_3.label": "Epic",
   "tiered:epic_ranged_4.label": "Epic",
+
+  "tiered:epic_throwing_1.label": "Epic",
+  "tiered:epic_throwing_2.label": "Epic",
+  "tiered:epic_throwing_3.label": "Epic",
+  "tiered:epic_throwing_4.label": "Epic",
 
   "tiered:epic_fishing_1.label": "Epic",
   "tiered:epic_fishing_2.label": "Epic",
@@ -164,6 +184,11 @@
   "tiered:legendary_ranged_3.label": "Legendary",
   "tiered:legendary_ranged_4.label": "Legendary",
 
+  "tiered:legendary_throwing_1.label": "Legendary",
+  "tiered:legendary_throwing_2.label": "Legendary",
+  "tiered:legendary_throwing_3.label": "Legendary",
+  "tiered:legendary_throwing_4.label": "Legendary",
+
   "tiered:legendary_fishing_1.label": "Legendary",
   "tiered:legendary_fishing_2.label": "Legendary",
   "tiered:legendary_fishing_3.label": "Legendary",
@@ -198,6 +223,11 @@
   "tiered:unique_ranged_2.label": "Unique",
   "tiered:unique_ranged_3.label": "Unique",
   "tiered:unique_ranged_4.label": "Unique",
+
+  "tiered:unique_throwing_1.label": "Unique",
+  "tiered:unique_throwing_2.label": "Unique",
+  "tiered:unique_throwing_3.label": "Unique",
+  "tiered:unique_throwing_4.label": "Unique",
 
   "tiered:unique_fishing_1.label": "Unique",
   "tiered:unique_fishing_2.label": "Unique",

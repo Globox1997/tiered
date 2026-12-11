@@ -1,6 +1,6 @@
 ### Added:
-- Neoforge support
+- Spear, trident, mace tier
 ### Fixed:
 - 
 ### Changed:
-- Updated to 26.3
+- 
