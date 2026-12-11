@@ -17,6 +17,8 @@ public class TieredConfig implements ConfigData {
     public boolean craftingModifier = true;
     @Comment("Merchant items get modifiers")
     public boolean merchantModifier = true;
+    @Comment("Decreases the biggest weights of merchant items by this modifier per villager level above novice")
+    public float merchantLevelModifier = 0.2F;
     @Comment("Decreases the biggest weights by this modifier")
     public float reforgeModifier = 0.9F;
     @Comment("Modify the biggest weights by this modifier per smithing level")
@@ -29,5 +31,7 @@ public class TieredConfig implements ConfigData {
     public boolean tieredTooltip = true;
     @ConfigEntry.Category("client_settings")
     public boolean centerName = true;
+    @ConfigEntry.Category("client_settings")
+    public boolean showTierName = true;
 
 }

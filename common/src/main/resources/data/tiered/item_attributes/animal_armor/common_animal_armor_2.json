@@ -1,0 +1,25 @@
+{
+    "id": "tiered:common_animal_armor_2",
+    "verifiers": [
+        {
+            "tag": "tiered:animal_armor"
+        }
+    ],
+    "weight": 50,
+    "style": {
+        "color": "gray"
+    },
+    "attributes": [
+        {
+            "type": "minecraft:movement_speed",
+            "modifier": {
+                "name": "tiered:common_animal_armor_2",
+                "operation": "ADD_MULTIPLIED_TOTAL",
+                "amount": -0.15
+            },
+            "optional_equipment_slots": [
+                "BODY"
+            ]
+        }
+    ]
+}

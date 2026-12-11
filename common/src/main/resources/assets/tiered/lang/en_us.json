@@ -9,6 +9,11 @@
   "tiered:common_armor_3.label": "Common",
   "tiered:common_armor_4.label": "Common",
 
+  "tiered:common_animal_armor_1.label": "Common",
+  "tiered:common_animal_armor_2.label": "Common",
+  "tiered:common_animal_armor_3.label": "Common",
+  "tiered:common_animal_armor_4.label": "Common",
+
   "tiered:common_tool_1.label": "Common",
   "tiered:common_tool_2.label": "Common",
   "tiered:common_tool_3.label": "Common",
@@ -48,6 +53,11 @@
   "tiered:uncommon_armor_2.label": "Uncommon",
   "tiered:uncommon_armor_3.label": "Uncommon",
   "tiered:uncommon_armor_4.label": "Uncommon",
+
+  "tiered:uncommon_animal_armor_1.label": "Uncommon",
+  "tiered:uncommon_animal_armor_2.label": "Uncommon",
+  "tiered:uncommon_animal_armor_3.label": "Uncommon",
+  "tiered:uncommon_animal_armor_4.label": "Uncommon",
 
   "tiered:uncommon_tool_1.label": "Uncommon",
   "tiered:uncommon_tool_2.label": "Uncommon",
@@ -89,6 +99,11 @@
   "tiered:rare_armor_3.label": "Rare",
   "tiered:rare_armor_4.label": "Rare",
 
+  "tiered:rare_animal_armor_1.label": "Rare",
+  "tiered:rare_animal_armor_2.label": "Rare",
+  "tiered:rare_animal_armor_3.label": "Rare",
+  "tiered:rare_animal_armor_4.label": "Rare",
+
   "tiered:rare_tool_1.label": "Rare",
   "tiered:rare_tool_2.label": "Rare",
   "tiered:rare_tool_3.label": "Rare",
@@ -128,6 +143,11 @@
   "tiered:epic_armor_2.label": "Epic",
   "tiered:epic_armor_3.label": "Epic",
   "tiered:epic_armor_4.label": "Epic",
+
+  "tiered:epic_animal_armor_1.label": "Epic",
+  "tiered:epic_animal_armor_2.label": "Epic",
+  "tiered:epic_animal_armor_3.label": "Epic",
+  "tiered:epic_animal_armor_4.label": "Epic",
 
   "tiered:epic_tool_1.label": "Epic",
   "tiered:epic_tool_2.label": "Epic",
@@ -169,6 +189,11 @@
   "tiered:legendary_armor_3.label": "Legendary",
   "tiered:legendary_armor_4.label": "Legendary",
 
+  "tiered:legendary_animal_armor_1.label": "Legendary",
+  "tiered:legendary_animal_armor_2.label": "Legendary",
+  "tiered:legendary_animal_armor_3.label": "Legendary",
+  "tiered:legendary_animal_armor_4.label": "Legendary",
+
   "tiered:legendary_tool_1.label": "Legendary",
   "tiered:legendary_tool_2.label": "Legendary",
   "tiered:legendary_tool_3.label": "Legendary",
@@ -208,6 +233,11 @@
   "tiered:unique_armor_2.label": "Unique",
   "tiered:unique_armor_3.label": "Unique",
   "tiered:unique_armor_4.label": "Unique",
+
+  "tiered:unique_animal_armor_1.label": "Unique",
+  "tiered:unique_animal_armor_2.label": "Unique",
+  "tiered:unique_animal_armor_3.label": "Unique",
+  "tiered:unique_animal_armor_4.label": "Unique",
 
   "tiered:unique_tool_1.label": "Unique",
   "tiered:unique_tool_2.label": "Unique",
@@ -258,12 +288,14 @@
   "text.autoconfig.tiered.option.entityItemModifier": "Entity Item Modifier",
   "text.autoconfig.tiered.option.craftingModifier": "Crafting Modifier",
   "text.autoconfig.tiered.option.merchantModifier": "Merchant Modifier",
+  "text.autoconfig.tiered.option.merchantLevelModifier": "Merchant Level Modifier",
   "text.autoconfig.tiered.option.reforgeModifier": "Reforge Modifier",
   "text.autoconfig.tiered.option.levelzReforgeModifier": "LevelZ Reforge Modifier",
   "text.autoconfig.tiered.option.luckReforgeModifier": "Luck Reforge Modifier",
   "text.autoconfig.tiered.option.uniqueReforge": "Unique Reforge",
   "text.autoconfig.tiered.option.tieredTooltip": "Tiered Tooltip",
   "text.autoconfig.tiered.option.centerName": "Center Name",
+  "text.autoconfig.tiered.option.showTierName": "Show Tier Name",
 
   "container.reforge": "Reforge Gear",
   "screen.tiered.reforging_screen": "Reforge Gear",
@@ -273,6 +305,8 @@
   "skill.levelz.smithing.2": "Smithing increases reforging luck",
 
   "tiered.attribute.modifier": "%s",
+
+  "tiered.name.format": "%1$s %2$s",
 
   "tiered.attribute.modifier.equals.0": "%s",
   "tiered.attribute.modifier.equals.1": "%s%%",
@@ -294,6 +328,7 @@
   "tag.item.tiered.modifier_restricted": "Tier Restricted Items",
   "tag.item.tiered.reforge_addition": "Reforge Additions",
   "tag.item.tiered.reforge_base_item": "Reforge Base Items",
-  "tag.item.tiered.main_offhand_item": "Main and Offhand Tiered Items"
+  "tag.item.tiered.main_offhand_item": "Main and Offhand Tiered Items",
+  "tag.item.tiered.animal_armor": "Tiered Animal Armor"
 
 }

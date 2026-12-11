@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:copper_horse_armor",
+    "minecraft:copper_nautilus_armor"
+  ],
+  "base": [
+    "minecraft:copper_ingot"
+  ]
+}

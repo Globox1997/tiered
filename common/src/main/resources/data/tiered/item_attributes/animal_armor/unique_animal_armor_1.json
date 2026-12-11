@@ -1,0 +1,47 @@
+{
+    "id": "tiered:unique_animal_armor_1",
+    "verifiers": [
+        {
+            "tag": "tiered:animal_armor"
+        }
+    ],
+    "weight": 0,
+    "style": {
+        "color": "light_purple"
+    },
+    "attributes": [
+        {
+            "type": "minecraft:armor",
+            "modifier": {
+                "name": "tiered:unique_animal_armor_1",
+                "operation": "ADD_VALUE",
+                "amount": 5
+            },
+            "optional_equipment_slots": [
+                "BODY"
+            ]
+        },
+        {
+            "type": "minecraft:armor_toughness",
+            "modifier": {
+                "name": "tiered:unique_animal_armor_1",
+                "operation": "ADD_VALUE",
+                "amount": 3
+            },
+            "optional_equipment_slots": [
+                "BODY"
+            ]
+        },
+        {
+            "type": "minecraft:max_health",
+            "modifier": {
+                "name": "tiered:unique_animal_armor_1",
+                "operation": "ADD_VALUE",
+                "amount": 10
+            },
+            "optional_equipment_slots": [
+                "BODY"
+            ]
+        }
+    ]
+}

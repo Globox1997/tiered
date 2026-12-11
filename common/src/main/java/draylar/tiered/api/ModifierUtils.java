@@ -41,6 +41,11 @@ public class ModifierUtils {
      */
     @Nullable
     public static Identifier getRandomAttributeIDFor(@Nullable Player playerEntity, Item item, boolean reforge) {
+        return getRandomAttributeIDFor(playerEntity, item, reforge, 1);
+    }
+
+    @Nullable
+    public static Identifier getRandomAttributeIDFor(@Nullable Player playerEntity, Item item, boolean reforge, int merchantLevel) {
         List<Identifier> potentialAttributes = new ArrayList<>();
         List<Integer> attributeWeights = new ArrayList<>();
         // collect all valid attributes for the given item and their weights
@@ -70,6 +75,16 @@ public class ModifierUtils {
             for (int i = 0; i < attributeWeights.size(); i++) {
                 if (attributeWeights.get(i) > luckMaxWeight / 3) {
                     attributeWeights.set(i, Math.max(1, (int) (attributeWeights.get(i) * Math.max(0.0f, 1.0f - ConfigInit.CONFIG.luckReforgeModifier * playerEntity.getLuck()))));
+                }
+            }
+        }
+        // Merchant level
+        if (merchantLevel > 1) {
+            int merchantMaxWeight = Collections.max(attributeWeights);
+            float merchantFactor = Math.max(0.0f, 1.0f - ConfigInit.CONFIG.merchantLevelModifier * (merchantLevel - 1));
+            for (int i = 0; i < attributeWeights.size(); i++) {
+                if (attributeWeights.get(i) > merchantMaxWeight / 3) {
+                    attributeWeights.set(i, Math.max(1, (int) (attributeWeights.get(i) * merchantFactor)));
                 }
             }
         }
@@ -107,9 +122,13 @@ public class ModifierUtils {
     }
 
     public static void setItemStackAttribute(@Nullable Player playerEntity, ItemStack stack, boolean reforge) {
+        setItemStackAttribute(playerEntity, stack, reforge, 1);
+    }
+
+    public static void setItemStackAttribute(@Nullable Player playerEntity, ItemStack stack, boolean reforge, int merchantLevel) {
         if (stack.get(Tiered.TIER) == null && !stack.is(TieredItemTags.MODIFIER_RESTRICTED)) {
             // attempt to get a random tier
-            Identifier potentialAttributeID = ModifierUtils.getRandomAttributeIDFor(playerEntity, stack.getItem(), reforge);
+            Identifier potentialAttributeID = ModifierUtils.getRandomAttributeIDFor(playerEntity, stack.getItem(), reforge, merchantLevel);
             // found an ID
             if (potentialAttributeID != null) {
 

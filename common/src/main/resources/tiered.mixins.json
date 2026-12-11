@@ -12,6 +12,7 @@
     "LootTableMixin",
     "AnvilScreenHandlerMixin",
     "MerchantScreenHandlerMixin",
+    "AbstractVillagerMixin",
     "RangedWeaponItemMixin",
     "ItemFrameEntityMixin",
     "MobEntityMixin",

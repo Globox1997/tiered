@@ -2,6 +2,8 @@ package draylar.tiered.mixin.client;
 
 import draylar.tiered.Tiered;
 import draylar.tiered.api.PotentialAttribute;
+import draylar.tiered.config.ConfigInit;
+import draylar.tiered.util.TierNameHelper;
 import draylar.tiered.util.TieredAttributeTooltip;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -92,14 +94,16 @@ public abstract class ItemStackClientMixin {
     @Inject(method = "getHoverName", at = @At("RETURN"), cancellable = true)
     private void getNameMixin(CallbackInfoReturnable<Component> info) {
         ItemStack stack = (ItemStack) (Object) this;
-        if (stack.get(Tiered.TIER) != null) {
+        if (stack.get(Tiered.TIER) != null && !TierNameHelper.isSkippingTierName()) {
             // attempt to display attribute if it is valid
             Identifier tierId = Identifier.tryParse(stack.get(Tiered.TIER).tier());
             if (tierId != null && Tiered.ATTRIBUTE_DATA_LOADER.getItemAttributes().containsKey(tierId)) {
                 PotentialAttribute potentialAttribute = Tiered.ATTRIBUTE_DATA_LOADER.getItemAttributes().get(tierId);
 
                 if (potentialAttribute != null) {
-                    MutableComponent name = Component.translatable(potentialAttribute.getID() + ".label").append(" ").append(info.getReturnValue());
+                    MutableComponent name = ConfigInit.CONFIG.showTierName
+                            ? Component.translatable("tiered.name.format", Component.translatable(potentialAttribute.getID() + ".label"), info.getReturnValue())
+                            : info.getReturnValue().copy();
                     info.setReturnValue(potentialAttribute.getStyle() != null ? name.setStyle(potentialAttribute.getStyle()) : name);
                 }
             }

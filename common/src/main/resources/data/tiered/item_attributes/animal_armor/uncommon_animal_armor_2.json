@@ -1,0 +1,36 @@
+{
+    "id": "tiered:uncommon_animal_armor_2",
+    "verifiers": [
+        {
+            "tag": "tiered:animal_armor"
+        }
+    ],
+    "weight": 35,
+    "style": {
+        "color": "dark_green"
+    },
+    "attributes": [
+        {
+            "type": "minecraft:max_health",
+            "modifier": {
+                "name": "tiered:uncommon_animal_armor_2",
+                "operation": "ADD_VALUE",
+                "amount": 2
+            },
+            "optional_equipment_slots": [
+                "BODY"
+            ]
+        },
+        {
+            "type": "minecraft:armor",
+            "modifier": {
+                "name": "tiered:uncommon_animal_armor_2",
+                "operation": "ADD_VALUE",
+                "amount": -1
+            },
+            "optional_equipment_slots": [
+                "BODY"
+            ]
+        }
+    ]
+}

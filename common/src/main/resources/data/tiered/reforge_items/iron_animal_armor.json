@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:iron_horse_armor",
+    "minecraft:iron_nautilus_armor"
+  ],
+  "base": [
+    "minecraft:iron_ingot"
+  ]
+}
